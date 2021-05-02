@@ -7,7 +7,7 @@ Classes can be enriched with state machines. In USE, protocol state machines are
 They can be used to define a usage protocol of a class, i. e., they can define valid call sequences
 by state transitions.
 
-A simple protocol state machine is described in this [Protocol State Machines] example.
+A simple protocol state machine is described in this example.
 
 ## Model execution
 
