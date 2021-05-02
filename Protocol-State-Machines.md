@@ -6,35 +6,35 @@ To define a PSM in a USE model, the USE grammar allows a `statemachines` section
 
 ```
 classDefinition ::=
-   ["abstract"] "class" id [specialization]
-   ["attributes"] { attributeDefinition }
-   ["operations"] { operationDefinition }
-   ["constraints"] { invariantClause }
-   ["statemachines"] { stateMachine }
+  ["abstract"] "class" id [specialization]
+  ["attributes"] { attributeDefinition }
+  ["operations"] { operationDefinition }
+  ["constraints"] { invariantClause }
+  ["statemachines"] { stateMachine }
 ```
 
 The state machine definition starts with the keyqord `psm` to be able to support other kinds of state machines in the future. After the `psm` keyword, a name for the state machine must be given. Next, the sates and the transitions can be specified. For a valid state machine one pseude state of kind inital and at least one custom state must be defined. Further, the initial state must have one outgoing transition to another state.
 
 ```
 stateMachine ::=
-   "psm" id
-   "states" { stateDefinition }
-   "transitions" { transitionDefinition }
-   "end"
+  "psm" id
+  "states" { stateDefinition }
+  "transitions" { transitionDefinition }
+  "end"
 ```
 
 For a _normal_ state, i. e., a state which is not a pseudostate, just a name needs to be provided. Pseudo states can be defined by the kind of the pseude state after a colon following the name. Normal states can further define an invariant which is a boolean OCL expression. The owning object can be accessed inside of the state invariant using the keyword `self`.
 
 ```
-  stateDefintion ::=
+stateDefintion ::=
   id [":"stateType]
   [ "[" stateInvariant "]" ]
 
-  stateInvariant ::= expression
+stateInvariant ::= expression
 ```
 Currently, USE supports two types of pseudo states: 
 ```
-  stateType ::= "initial" | "final"
+stateType ::= "initial" | "final"
 ```
 
 For a transition, the source and target states are "linked" by an arrow (->). Only for the transition leaving the initial state, no trigger needs to be defined. Instead of leaving the trigger out, it can also be names create. For all other transitions USE requires to specify an operation owned by the classifier containing the protocol state machine as a trigger. A single operation can be defined for more than one outgoing transition of a state. The decision which transition to take is then left to the guards (pre conditions) and to the post conditions. 
@@ -127,10 +127,10 @@ The screenshot below shows the system state as it can be displayed in USE after 
 
 ```
 !create cd:CoffeeDispenser
- !cd.accept(10)
- !cd.accept(20)
- !cd.accept(20)
- !cd.accept(50)
+!cd.accept(10)
+!cd.accept(20)
+!cd.accept(20)
+!cd.accept(50)
 ```
 
 The state machine diagrams can be accessed by using the context menu "Show protocol state machine" on a class (for the state machine definition) or on an object (for the state machine instance of the selected object showing the current state). 
