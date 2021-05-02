@@ -1,5 +1,3 @@
-# USE - Documentation Wiki
-
 ## Models
 
 ### Basic class diagrams
