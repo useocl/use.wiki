@@ -1,5 +1,7 @@
 The UML allows to define so-called Protocol State Machines (PSM) to define the correct usage of the operations defined by a classifier. Using PSMs, the valid call-sequences of operations can be specified using not only states and transitions, but also using guards and post-conditions. 
 
+![USE with protocol state machine](https://github.com/useocl/use/blob/master/manual/Screenshots/GUI/CoffeeDispenser.png)
+
 # Definition in a USE model
 
 To define a PSM in a USE model, the USE grammar allows a `statemachines` section inside of a class definition:
